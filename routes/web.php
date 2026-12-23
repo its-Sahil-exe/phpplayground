@@ -16,7 +16,6 @@ Route::get('/getCategoryMenu', [ProductController::class, 'getCategoryMenu'])->n
 Route::get('/viewcategory/{p_id}', [ProductController::class, 'viewcategory'])->name('viewcategory');
 Route::get('/allProducts', [ProductController::class, 'allProducts'])->name('allProducts');
 
-
 Route::middleware('auth')->group(function () {
 
     Route::get('/account', function () {
@@ -36,8 +35,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/deletecategory/{id}', [ProductController::class, 'delete'])->name('deletecategory');
     Route::get('/product', [ProductController::class, 'product'])->name('product');
     Route::post('/addproduct', [ProductController::class, 'addProduct'])->name('addproduct');
-    Route::get('/editProduct/{p_id}',[ProductController::class, 'editProduct'])->name('editProduct');
+    Route::get('/editProduct/{id}',[ProductController::class, 'editProduct'])->name('editProduct');
     Route::post('/updateProduct', [ProductController::class, 'updateProduct'])->name('updateProduct');
+    Route::delete('/deleteProduct/{id}', [ProductController::class, 'deleteProduct'])->name('deleteProduct');
+
     
     
 

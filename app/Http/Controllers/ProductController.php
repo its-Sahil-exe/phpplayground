@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use App\Models\Category;
+use App\Models\Product;
 use DB;
 use Session;
+use Auth;
 
 class ProductController extends Controller
 {
@@ -80,7 +82,7 @@ class ProductController extends Controller
         $categories = DB::table('categories')->get();
         $products = DB::table('products')->get();
         dd($products );
-        return view('category.allProducts', compact('categories','products'));
+        return view('Product.allProducts', compact('categories','products'));
     }
     public function editcategory($p_id)
     {
@@ -134,33 +136,86 @@ class ProductController extends Controller
         ->orderBy('product_name')
         ->get();
 
-    return view('category.products', compact('products', 'search_query'));
+    return view('Product.products', compact('products', 'search_query'));
 }
     public function addProduct(Request $request)
         {
             $validated = $request->validate([
-                'P_name' => 'required|string|min:3|max:15|unique:products,P_name',
-                'P_image' => 'required|image',
-                'P_price' => 'required|numeric',
-                'P_description' => 'required|string|max:200',
+                'product_name' => 'required|string|min:3|max:15|unique:products,product_name',
+                'product_image' => 'required|image',
+                'product_price' => 'required|numeric',
+                'product_description' => 'required|string|max:200',
             ]);
 
-            $P_name = trim($validated['P_name']);
-            $filename = Str::random(16).'.'.$request->file('P_image')->getClientOriginalExtension();
-            $request->file('P_image')->move(public_path('uploads'), $filename);
+            $product_name = trim($validated['product_name']);
+            $filename = Str::random(16).'.'.$request->file('product_image')->getClientOriginalExtension();
+            $request->file('product_image')->move(public_path('uploads'), $filename);
 
             DB::table('products')->insert([
-                'P_name' => $P_name,
-                'P_image' => 'uploads/'.$filename,
-                'P_price' => $validated['P_price'],
-                'P_description' => $validated['P_description'],
+                'product_name' => $product_name,
+                'product_image' => 'uploads/'.$filename,
+                'product_price' => $validated['product_price'],
+                'product_description' => $validated['product_description'],
+                'product_code' => '',
+                'product_color' => '',
+                'product_size' => '',
+                'product_quantity' => 1,
+                'discount_price' => 0,
+                'extras' => '',
+                'created_at' => date('Y-m-d H:i:s'),
+                'uploaded_by' => Auth::user()->id,
+                'updated_at' => date('Y-m-d H:i:s'),
             ]);
 
             Session::flash('message', 'Product added successfully.');
 
             return redirect()->to('product');
         }
-        
+     
+    public function editProduct($id)
+    {
+        $product = DB::table('products')->where('id', $id)->first();
+
+        if (!$product) {
+            return redirect()->route('product');
+        }
+
+        return view('Product.editProduct', compact('product'));
+    }
+    public function deleteProduct($id)
+    {
+        Product::destroy($id);
+
+        return back();
+    }
     
+    public function updateProduct(Request $request)
+    {
+        $validated = $request->validate([
+            'product_name' => 'required|string|min:3|max:15|unique:products,product_name,' . $request->id,
+            'product_image' => 'nullable|image',
+            'product_price' => 'required|numeric',
+            'product_description' => 'required|string|max:200',
+        ]);
+
+        $update_array = [
+            'product_name' => trim($validated['product_name']),
+            'product_price' => $validated['product_price'],
+            'product_description' => $validated['product_description'],
+            'updated_at' => date('Y-m-d H:i:s'),
+        ];
+
+        if ($request->hasFile('product_image')) {
+            $filename = Str::random(16) . '.' . $request->file('product_image')->getClientOriginalExtension();
+            $request->file('product_image')->move(public_path('uploads'), $filename);
+            $update_array['product_image'] = 'uploads/' . $filename;
+        }
+
+        DB::table('products')->where('id', $request->id)->update($update_array);
+
+        Session::flash('message', 'Product updated successfully.');
+
+        return redirect()->to('product');
+    }
 }
 

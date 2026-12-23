@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('product_code');
             $table->string('product_name');
             $table->string('product_description');
+            $table->string('product_image');
             $table->string('product_color');
             $table->string('product_size');
             $table->integer('product_quantity');

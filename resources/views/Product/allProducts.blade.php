@@ -14,15 +14,15 @@
                     <div class="col-sm-6 col-lg-4 col-xl-3">
                         <div class="card product-card">
                             <img
-                                src="{{ asset($product->P_image) }}"
+                                src="{{ asset($product->Product_image) }}"
                                 class="product-image"
-                                alt="{{ $product->P_name }}"
-                                loading="lazy">
+                                alt="{{ $product->Product_name }}"
+                            />
 
                             <div class="card-body d-flex flex-column">
-                                <h2 class="product-name">{{ $product->P_name }}</h2>
-                                <p class="product-description">{{ $product->P_description }}</p>
-                                <p class="product-price">₹{{ number_format((float) $product->P_price, 2) }}</p>
+                                <h2 class="product-name">{{ $product->Product_name }}</h2>
+                                <p class="product-description">{{ $product->Product_description }}</p>
+                                <p class="product-price">₹{{ number_format((float) $product->Product_price, 2) }}</p>
 
                                 {{-- Replace this link with your cart route when cart functionality is available. --}}
                                 <button class="btn btn-dark btn-cart mt-auto" type="button" disabled>

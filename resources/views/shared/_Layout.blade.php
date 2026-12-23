@@ -205,7 +205,7 @@
                         <li>
 
                             <a class="dropdown-item fw-semibold"
-                               href="#">
+                               href="{{route('allProducts')}}">
 
                                 🛍️ View All Products
 
@@ -277,8 +277,8 @@
                         </a>
                     </li>
                     <li>
-                        <a class="dropdown-item" href="#">
-                            📦 My Orders
+                        <a class="dropdown-item" href="{{route('product')}}">
+                            � Manage Products
                         </a>
                     </li>
                     <li>
